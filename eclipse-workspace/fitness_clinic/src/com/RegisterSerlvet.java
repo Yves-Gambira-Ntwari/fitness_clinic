@@ -25,6 +25,12 @@ public class RegisterSerlvet extends HttpServlet {
 		String password = request.getParameter("password");
 		int roleId = Integer.parseInt(request.getParameter("role_id"));
 		
+		DBConnection db = new DBConnection();
+		Boolean register = db.userRegist(fullName, email, password, roleId);
+		if(register) {
+			response.sendRedirect("login");
+		}
+		
 	}
 
 }
