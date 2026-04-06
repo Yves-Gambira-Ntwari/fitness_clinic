@@ -2,6 +2,7 @@ package com;
 
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.io.IOException;
 import java.sql.Connection;
 
@@ -33,6 +34,23 @@ public class DBConnection {
 			ps.setInt(4, roleId);
 			ps.executeUpdate();
 			return true;
+		}catch(Exception E) {
+			return false;
+		}
+	}
+	
+	public boolean userLogin(String email, String password) throws IOException{
+		try {
+			Class.forName("org.mariadb.jdbc.Driver");
+			Connection conn = DBConnection.getConnection();
+			String sql = "SELECT * FROM users WHERE email = ?";
+			PreparedStatement ps = conn.prepareStatement(sql);
+			ps.setString(1, email);
+			ps.setString(2, password);
+			ps.executeQuery();
+			
+			return true;
+			
 		}catch(Exception E) {
 			return false;
 		}
