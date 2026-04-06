@@ -39,20 +39,31 @@ public class DBConnection {
 		}
 	}
 	
-	public boolean userLogin(String email, String password) throws IOException{
+	public User userLogin(String email, String password) throws IOException{
+		User user = null;
 		try {
 			Class.forName("org.mariadb.jdbc.Driver");
 			Connection conn = DBConnection.getConnection();
 			String sql = "SELECT * FROM users WHERE email = ?";
 			PreparedStatement ps = conn.prepareStatement(sql);
 			ps.setString(1, email);
-			ps.setString(2, password);
-			ps.executeQuery();
-			
-			return true;
+			ResultSet rs = ps.executeQuery();
+			if(rs.next()) {
+				String dbPassword = rs.getString("password");
+				if(dbPassword.equals(password)){
+					int id = rs.getInt("id");
+					String fullName = rs.getString("full_name");
+					int roleId = rs.getInt("roleId");
+					user = new User(id, fullName, email, dbPassword, roleId);
+				}
+			}
+			rs.close();
+			ps.close();
+			conn.close();
+			return user;
 			
 		}catch(Exception E) {
-			return false;
+			return user;
 		}
 	}
 }
