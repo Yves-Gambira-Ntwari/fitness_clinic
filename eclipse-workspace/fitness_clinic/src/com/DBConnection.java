@@ -8,12 +8,15 @@ public class DBConnection {
 	public static Connection getConnection() {
 	    try {
 	        Class.forName("org.mariadb.jdbc.Driver");
-
-	        return DriverManager.getConnection(
-	            "jdbc:mariadb://localhost:3306/e_commerce", "root", "");
-
+	        
+	        
+	        Connection conn =  DriverManager.getConnection(
+	            "jdbc:mariadb://localhost:3306/fitness_clinic_system", "root", "");
+	        System.out.print("connected");
+	        return conn;
 	    } catch (Exception e) {
 	        throw new RuntimeException("Database connection failed!", e);
 	    }
+	    
 	}
 }
